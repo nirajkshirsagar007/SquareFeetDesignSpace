@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/metadata";
+import { siteImages } from "@/data/site";
 import { Hero } from "@/components/home/Hero";
 import { Intro } from "@/components/home/Intro";
 import { Services } from "@/components/home/Services";
@@ -15,6 +17,13 @@ export const metadata: Metadata = {
   title: "Square Feet Architect — Architecture & Construction",
   description:
     "We design and build spaces where architecture, engineering and human experience meet. Architecture, construction and interior design across India.",
+  ...buildPageMetadata({
+    title: "Square Feet Architect — Architecture & Construction",
+    description:
+      "We design and build spaces where architecture, engineering and human experience meet. Architecture, construction and interior design across India.",
+    imageUrl: siteImages.hero.src,
+    imageAlt: siteImages.hero.alt,
+  }),
 };
 
 export default function Home() {

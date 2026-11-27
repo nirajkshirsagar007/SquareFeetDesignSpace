@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/metadata";
+import { siteImages } from "@/data/site";
 import { api } from "@/lib/api";
 import { ProjectsGrid } from "@/components/projects/ProjectsGrid";
 import { Reveal } from "@/components/ui/Reveal";
@@ -8,6 +10,13 @@ export const metadata: Metadata = {
   title: "Selected Work | Square Feet Architect",
   description:
     "Explore our portfolio of residential, commercial, and mixed-use architecture projects.",
+  ...buildPageMetadata({
+    title: "Selected Work | Square Feet Architect",
+    description:
+      "Explore our portfolio of residential, commercial, and mixed-use architecture projects.",
+    imageUrl: siteImages.hero.src,
+    imageAlt: siteImages.hero.alt,
+  }),
 };
 
 // Revalidate this page every 60 seconds so new projects appear without a redeploy
