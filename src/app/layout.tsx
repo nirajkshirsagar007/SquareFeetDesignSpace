@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
+import { siteImages } from "@/data/site";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -39,12 +40,14 @@ export const metadata: Metadata = {
     title: "Square Feet Architect — Architecture & Construction",
     description:
       "Architecture, engineering, and construction delivered with precision.",
+    images: [{ url: siteImages.hero.src, alt: siteImages.hero.alt }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Square Feet Architect",
     description:
       "Architecture, engineering, and construction delivered with precision.",
+    images: [siteImages.hero.src],
   },
   robots: {
     index: true,

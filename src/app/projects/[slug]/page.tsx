@@ -7,6 +7,8 @@ import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { ProjectCTA } from "@/components/projects/ProjectCTA";
 import { GalleryLightbox } from "@/components/projects/GalleryLightbox";
+import { buildPageMetadata } from "@/lib/metadata";
+import { siteImages } from "@/data/site";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -24,9 +26,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = await api.projects.getBySlug(slug);
   if (!project) return {};
+
+  const title = `${project.title} | Square Feet Architect`;
+  const description = project.shortDescription;
+  const imageUrl = project.coverImage || siteImages.hero.src;
+  const imageAlt = `${project.title} — ${project.category} in ${project.city}`;
+
   return {
-    title: `${project.title} | Square Feet Architect`,
-    description: project.shortDescription,
+    title,
+    description,
+    ...buildPageMetadata({
+      title,
+      description,
+      imageUrl,
+      imageAlt,
+    }),
   };
 }
 
